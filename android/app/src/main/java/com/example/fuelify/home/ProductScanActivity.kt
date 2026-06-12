@@ -374,7 +374,7 @@ class ProductScanActivity : AppCompatActivity() {
         scope.launch {
             try {
                 withContext(Dispatchers.IO) {
-                    val url = java.net.URL("http://192.168.1.3:8080/api/users/$userId/grocery")
+                    val url = java.net.URL("http://192.168.1.11:8080/api/users/$userId/grocery")
                     val body = """{"itemName":"$productName","category":"Scanned","quantity":1.0,"unit":"piece","price":0.0,"ingredientId":null,"isRecommended":false}"""
                     with(url.openConnection() as java.net.HttpURLConnection) {
                         requestMethod = "POST"

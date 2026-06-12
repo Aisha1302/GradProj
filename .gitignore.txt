@@ -1,0 +1,17 @@
+# Android
+android/app/build/
+build/
+.gradle/
+local.properties
+*.iml
+
+# Java/Kotlin
+*.class
+*.dex
+
+# Backend
+backend/bin/
+bin/
+
+# IDE
+.idea/

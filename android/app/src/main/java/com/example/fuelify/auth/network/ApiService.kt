@@ -1,5 +1,7 @@
 package com.example.fuelify.auth.network
 
+import com.example.fuelify.data.models.ConvertGuestRequest
+import com.example.fuelify.data.models.ConvertGuestResponse
 import okhttp3.MultipartBody
 import retrofit2.Response
 import retrofit2.http.*
@@ -58,6 +60,9 @@ interface ApiService {
         @Header("Authorization") token: String,
         @Body request: DeleteAccountRequest
     ): Response<ApiResponse<Nothing>>
+
+    @POST("api/auth/guest")
+    suspend fun guest(): Response<ApiResponse<AuthResponse>>
 
     // ── Image Upload ──────────────────────────────────────────────────────────
 
@@ -174,4 +179,9 @@ suspend fun refresh(@Body request: RefreshRequest): Response<ApiResponse<AuthRes
         @Header("Authorization") token: String,
         @Path("id") rewardId: Int
     ): Response<ApiResponse<Any>>
+
+     @POST("api/auth/guest/convert")
+    suspend fun convertGuest(
+        @Body request: ConvertGuestRequest
+    ): Response<ConvertGuestResponse>
 }

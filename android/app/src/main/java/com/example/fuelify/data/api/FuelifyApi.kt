@@ -527,5 +527,12 @@ suspend fun updateUserOnboarding(
 
     @GET("api/bodyscan/stats")
     suspend fun getBodyScanStats(): Response<ApiResponse<BodyScanStatsData>>
+
+    // ── Guest Convert ─────────────────────────────────────────────────────────
+    @POST("api/auth/guest/convert")
+    suspend fun convertGuest(
+        @Body request: com.example.fuelify.data.models.ConvertGuestRequest
+    ): Response<com.example.fuelify.data.models.ConvertGuestResponse>
+
     
 }

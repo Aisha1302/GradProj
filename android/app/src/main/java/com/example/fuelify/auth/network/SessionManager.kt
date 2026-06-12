@@ -2,6 +2,7 @@ package com.example.fuelify.auth.network
 
 import android.content.Context
 import android.content.SharedPreferences
+import android.util.Base64
 
 object SessionManager {
 
@@ -15,8 +16,7 @@ object SessionManager {
     private const val KEY_PROFILE_PICTURE = "profile_picture"
     private const val KEY_VISIBILITY      = "visibility"
     private const val KEY_IS_ADMIN        = "is_admin"
-    
-    private const val KEY_REFRESH_TOKEN = "refresh_token"
+    private const val KEY_REFRESH_TOKEN   = "refresh_token"
 
     private var appContext: Context? = null
 
@@ -46,7 +46,6 @@ object SessionManager {
             ?.apply()
     }
 
-    // ── Explicit admin flag save — used after JWT decode in LoginActivity ─────
     fun saveAdminStatus(isAdmin: Boolean) =
         getPrefs()?.edit()?.putBoolean(KEY_IS_ADMIN, isAdmin)?.apply()
 
@@ -62,8 +61,29 @@ object SessionManager {
     fun isLoggedIn(): Boolean = getToken() != null
 
     fun clear() = getPrefs()?.edit()?.clear()?.apply()
-    
 
-fun saveRefreshToken(token: String) = getPrefs()?.edit()?.putString(KEY_REFRESH_TOKEN, token)?.apply()
-fun getRefreshToken(): String?      = getPrefs()?.getString(KEY_REFRESH_TOKEN, null)
+    fun saveRefreshToken(token: String) = getPrefs()?.edit()?.putString(KEY_REFRESH_TOKEN, token)?.apply()
+    fun getRefreshToken(): String?      = getPrefs()?.getString(KEY_REFRESH_TOKEN, null)
+
+    // ── Guest helpers ─────────────────────────────────────────────────────────
+
+    fun isGuest(): Boolean {
+        val token = getToken() ?: return false
+        return try {
+            val payload = token.split(".").getOrNull(1) ?: return false
+            val decoded = String(
+                Base64.decode(
+                    payload.padEnd((payload.length + 3) / 4 * 4, '='),
+                    Base64.URL_SAFE or Base64.NO_WRAP
+                )
+            )
+            decoded.contains("\"type\":\"guest\"")
+        } catch (e: Exception) {
+            false
+        }
+    }
+
+    fun clearSession() {
+        getPrefs()?.edit()?.clear()?.apply()
+    }
 }

@@ -223,5 +223,26 @@
     <string name="mood_okay_tip_1">Try something small that usually lifts your mood</string>
     <string name="mood_okay_tip_2">Spend a few minutes outside in fresh air</string>
     <string name="mood_okay_tip_3">Check in with a friend you haven\'t spoken to lately</string>
+    <!-- GuestConvertDialog -->
+<string name="dialog_convert_title">Create Your Account</string>
+<string name="dialog_convert_subtitle">You need a full account to use this feature. It only takes a minute!</string>
+<string name="hint_first_name">First Name</string>
+<string name="hint_last_name">Last Name</string>
+<string name="hint_username">Username</string>
+<string name="hint_email">Email</string>
+<string name="hint_password">Password</string>
+<string name="hint_password_requirements">Min 8 characters, 1 uppercase letter, 1 number</string>
+<string name="btn_create_account">Create Account</string>
+<string name="btn_maybe_later">Maybe Later</string>
+
+<!-- Errors -->
+<string name="error_required">This field is required</string>
+<string name="error_username_short">Username must be at least 3 characters</string>
+<string name="error_invalid_email">Enter a valid email address</string>
+<string name="error_password_requirements">Password must be 8+ chars, include uppercase and a number</string>
+<string name="error_no_guest_token">Guest session not found. Please restart the app.</string>
+<string name="error_convert_failed">Account creation failed. Please try again.</string>
+<string name="error_network">Network error. Check your connection.</string>
+
 
 </resources>

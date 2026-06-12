@@ -3668,6 +3668,7 @@ id btnConfirmAddPantry
 id btnConfirmFamilyGrocery
 id btnConsultBack
 id btnContinue
+id btnConvert
 id btnCopyCode
 id btnCreateWorkout
 id btnCurrentExerciseInfo
@@ -4069,9 +4070,11 @@ id etDoctorPassword
 id etDoctorQualification
 id etDoctorResponse
 id etDoctorYearsExp
+id etEmail
 id etExerciseListSearch
 id etFamilyGroceryName
 id etFamilyGroceryQty
+id etFirstName
 id etInviteEmail
 id etLabBpDia
 id etLabBpSys
@@ -4081,6 +4084,7 @@ id etLabHba1c
 id etLabHdl
 id etLabLdl
 id etLabTsh
+id etLastName
 id etName
 id etNewArea
 id etNewCondition
@@ -4095,6 +4099,7 @@ id etRecipeSearch
 id etRewardName
 id etSavedSearch
 id etTerms
+id etUsername
 id etWaterAmount
 id etWorkoutListSearch
 id etWorkoutName
@@ -4705,6 +4710,11 @@ id textinput_helper_text
 id textinput_placeholder
 id textinput_prefix_text
 id textinput_suffix_text
+id tilEmail
+id tilFirstName
+id tilLastName
+id tilPassword
+id tilUsername
 id til_diastolic
 id til_glucose
 id til_meal_type
@@ -5389,6 +5399,7 @@ layout design_navigation_menu_item
 layout design_text_input_end_icon
 layout design_text_input_start_icon
 layout dialog_add_to_pantry
+layout dialog_guest_convert
 layout fragment_step_01_name
 layout fragment_step_02_gender
 layout fragment_step_03_age
@@ -5621,6 +5632,8 @@ string bp_tip
 string bpm
 string btn_back
 string btn_continue
+string btn_create_account
+string btn_maybe_later
 string btn_skip
 string call_notification_answer_action
 string call_notification_answer_video_action
@@ -5664,6 +5677,8 @@ string day_streak
 string days_ago
 string delete
 string delete_entry_confirmation
+string dialog_convert_subtitle
+string dialog_convert_title
 string diastolic
 string diastolic_lower
 string diastolic_trend
@@ -5671,7 +5686,14 @@ string diet
 string enter_valid_amount
 string entry_deleted
 string error_a11y_label
+string error_convert_failed
 string error_icon_content_description
+string error_invalid_email
+string error_network
+string error_no_guest_token
+string error_password_requirements
+string error_required
+string error_username_short
 string exposed_dropdown_menu_content_description
 string fab_transformation_scrim_behavior
 string fab_transformation_sheet_behavior
@@ -5685,10 +5707,16 @@ string heart_icon
 string hide_bottom_view_on_scroll_behavior
 string highest
 string hint_diastolic
+string hint_email
+string hint_first_name
 string hint_glucose
+string hint_last_name
 string hint_meal_type
+string hint_password
+string hint_password_requirements
 string hint_pulse
 string hint_systolic
+string hint_username
 string home
 string hours_of_sleep
 string how_are_you_feeling

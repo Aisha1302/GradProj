@@ -11,6 +11,10 @@ import com.example.fuelify.doctor.DoctorOnboardingActivity
 import com.example.fuelify.onboarding.OnboardingActivity
 import com.example.fuelify.utils.DoctorPreferences
 import com.example.fuelify.utils.UserPreferences
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 
 class WelcomeActivity : AppCompatActivity() {
 
@@ -36,10 +40,38 @@ class WelcomeActivity : AppCompatActivity() {
             startActivity(Intent(this, LoginActivity::class.java))
         }
 
-        // Continue as guest → Login
-        findViewById<android.view.View>(R.id.rtcilofvmf29).setOnClickListener {
-            startActivity(Intent(this, LoginActivity::class.java))
+        // Continue as guest → call guest API then go to Home
+findViewById<android.view.View>(R.id.rtcilofvmf29).setOnClickListener {
+    kotlinx.coroutines.CoroutineScope(kotlinx.coroutines.Dispatchers.IO).launch {
+        try {
+            val response = com.example.fuelify.auth.network.RetrofitClient.instance.guest()
+            kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.Main) {
+                if (response.isSuccessful && response.body()?.success == true) {
+                    val token = response.body()?.data?.accessToken
+                    if (token != null) {
+                        SessionManager.saveToken(token)
+                        startActivity(Intent(this@WelcomeActivity, OnboardingActivity::class.java))
+                        finish()
+                    }
+                } else {
+                    android.widget.Toast.makeText(
+                        this@WelcomeActivity,
+                        "Failed to start guest session",
+                        android.widget.Toast.LENGTH_SHORT
+                    ).show()
+                }
+            }
+        } catch (e: Exception) {
+            kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.Main) {
+                android.widget.Toast.makeText(
+                    this@WelcomeActivity,
+                    "Network error",
+                    android.widget.Toast.LENGTH_SHORT
+                ).show()
+            }
         }
+    }
+}
 
         // Continue as doctor → Login
         findViewById<android.view.View>(R.id.tvContinueAsDoctor).setOnClickListener {
